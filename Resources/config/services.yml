@@ -511,3 +511,9 @@ services:
         tags:
             - { name: kernel.event_listener, event: oro_search.prepare_entity_map, method: prepareEntityMapEvent, priority: 10 }
             - { name: kernel.event_listener, event: oro_search.prepare_result_item, method: prepareResultItemEvent, priority: 100 }
+
+    oro_calendar.event_listener.colors_import_prevalidate:
+        class: Oro\Bundle\FormBundle\EventListener\ArrayAsJsonImportPreValidateListener
+        tags:
+            - { name: kernel.event_listener, event: oro_config.importexport.settings_import_prevalidate.oro_calendar.calendar_colors, method: onPreValidate }
+            - { name: kernel.event_listener, event: oro_config.importexport.settings_import_prevalidate.oro_calendar.event_colors, method: onPreValidate }
